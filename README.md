@@ -92,7 +92,7 @@ node <seedplay>/bin/seedplay.js run --project . --policies careful,trend,random 
 
 ## 라이선스
 
-코드는 [MIT](LICENSE)입니다. 그림 등 에셋은 MIT 대상이 아니며 라이선스가 아직 정해지지 않았습니다. 자세한 내용은 [CREDITS.md](CREDITS.md)를 보세요.
+코드는 [MIT](LICENSE)입니다. 그림 등 아트·에셋은 MIT 대상이 아니며 © 김혜성, All rights reserved로 허락 없이 재사용할 수 없습니다. 자세한 내용은 [CREDITS.md](CREDITS.md)를 보세요.
 
 모든 과거 실험과 개인 작업 폴더를 올린 저장소가 아니라 현재 실행판과 설명에 필요한 근거를 모은 공개 사본입니다. 게임 플레이 코드의 독자적인 수동 구현 사례는 별도 프로젝트인 마녀의 시간·약초나라와 구분합니다.
 
