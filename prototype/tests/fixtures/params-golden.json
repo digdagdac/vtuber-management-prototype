@@ -1,0 +1,254 @@
+{
+ "0:STUDIO-1": {
+  "hash": "6c337e4392a8a1fdcf2b216be9d3f334780b1ae40d0021992ddc2e5955d8bc52",
+  "q": 40,
+  "fans": 8463,
+  "cash": 4681,
+  "ending": "moka"
+ },
+ "0:STUDIO-2": {
+  "hash": "303a8ef4ac0b7d94aaed03e70cb256c15fab4aebe13cf18e47fedc7937fc1457",
+  "q": 40,
+  "fans": 9115,
+  "cash": 4414,
+  "ending": "moka"
+ },
+ "0:STUDIO-3": {
+  "hash": "6f9a9eb3be061cefba8a919cb337af2fcdd30d41735262151435adce609159c1",
+  "q": 40,
+  "fans": 7740,
+  "cash": 4315,
+  "ending": "moka"
+ },
+ "0:STUDIO-4": {
+  "hash": "be3c9347c32ac7c58db0c5a782b0c4c1c6b4c8583da7f101d6ba687c9cfc620d",
+  "q": 40,
+  "fans": 8052,
+  "cash": 4150,
+  "ending": "moka"
+ },
+ "0:STUDIO-5": {
+  "hash": "6cbd6557877cf34a2a7931a0c9dde703d3e047226615b81fce546d67228002d7",
+  "q": 40,
+  "fans": 8954,
+  "cash": 4235,
+  "ending": "moka"
+ },
+ "0:STUDIO-6": {
+  "hash": "9a76d2f48814a43647252ca57466552b055988cd55930a6cbdfc823c56bf5d48",
+  "q": 40,
+  "fans": 8085,
+  "cash": 4423,
+  "ending": "moka"
+ },
+ "0:STUDIO-7": {
+  "hash": "a16a7622a55285e828963c362855c1820a22f451a60a3d74d92d229542851281",
+  "q": 40,
+  "fans": 7937,
+  "cash": 4346,
+  "ending": "moka"
+ },
+ "0:STUDIO-8": {
+  "hash": "738e95c64675718dc8843bfb56f00f48761e3330bbddec5b0e64f9b90db51ceb",
+  "q": 40,
+  "fans": 7874,
+  "cash": 4118,
+  "ending": "moka"
+ },
+ "0:STUDIO-9": {
+  "hash": "61d165a4275d190db77bdbcfe9d16a7bd573969caa1fe12c1f1e945719a6818e",
+  "q": 40,
+  "fans": 7689,
+  "cash": 4246,
+  "ending": "moka"
+ },
+ "0:STUDIO-10": {
+  "hash": "d978340cdecaacf822e8839321025dc1bcab2b079f31df3c62726aa75c3cc853",
+  "q": 40,
+  "fans": 8284,
+  "cash": 4426,
+  "ending": "moka"
+ },
+ "0:STUDIO-11": {
+  "hash": "b22167ecded723e0c0cd6ec73213b0c07c16150f948c51b9e1a551bd90810f01",
+  "q": 40,
+  "fans": 8059,
+  "cash": 4095,
+  "ending": "moka"
+ },
+ "0:STUDIO-12": {
+  "hash": "7d0a12b6e8cd6285e4fa4b80f4e48a7ac74bf495b5201baba060fa045cd33148",
+  "q": 40,
+  "fans": 7548,
+  "cash": 4199,
+  "ending": "moka"
+ },
+ "1:STUDIO-1": {
+  "hash": "b4e634e512109574061cde06a1023fc841c9576e26547d85a3b715b3f9761f44",
+  "q": 40,
+  "fans": 103406,
+  "cash": 1613.2,
+  "ending": "graduate"
+ },
+ "1:STUDIO-2": {
+  "hash": "35a81203d57c70eb9a53f9f006adb0a6c93d8dedbe8fc9182fc86cb3bc6bc8f3",
+  "q": 40,
+  "fans": 298678,
+  "cash": 3526.5,
+  "ending": "graduate"
+ },
+ "1:STUDIO-3": {
+  "hash": "cfe948282854223d4b9ccb1c79fda3804af5dffff9037a17e40b821b9186da32",
+  "q": 40,
+  "fans": 125335,
+  "cash": 3035,
+  "ending": "graduate"
+ },
+ "1:STUDIO-4": {
+  "hash": "9b7aaa09625db4d10e94b65ef1afb21d2975b71b8cbd350dbbb1143ce770e868",
+  "q": 40,
+  "fans": 111279,
+  "cash": 4349,
+  "ending": "graduate"
+ },
+ "1:STUDIO-5": {
+  "hash": "b5f5e992e12b8847bd16ac086650d7accc457323a6cafe8b3f5983d494d1ad6c",
+  "q": 40,
+  "fans": 127456,
+  "cash": 1836.6,
+  "ending": "graduate"
+ },
+ "1:STUDIO-6": {
+  "hash": "fda2b097949f86f2a93baa321607dfe6609b732073e9c953c488555535116355",
+  "q": 40,
+  "fans": 112955,
+  "cash": 4116.5,
+  "ending": "graduate"
+ },
+ "1:STUDIO-7": {
+  "hash": "3f9f16dc03a25d1c8b7666c9dbe08d1d5aae0190c1fb289ce7a0f2ebd2ead440",
+  "q": 40,
+  "fans": 100573,
+  "cash": 2373.5,
+  "ending": "graduate"
+ },
+ "1:STUDIO-8": {
+  "hash": "96dcc9f2eb4702babb079b0cea767e1ac33b3120bbd15edabbf153f807c6ec80",
+  "q": 40,
+  "fans": 111430,
+  "cash": 3625,
+  "ending": "graduate"
+ },
+ "1:STUDIO-9": {
+  "hash": "4d7e020c79f30ab772acb533e9f69791c87d6d7f899d9a07115e55db5099e371",
+  "q": 40,
+  "fans": 110670,
+  "cash": 2122,
+  "ending": "graduate"
+ },
+ "1:STUDIO-10": {
+  "hash": "47d670e8c1c506621ff70caf82d760b8166ed3daa448d65ae7d418b0cdada709",
+  "q": 40,
+  "fans": 95533,
+  "cash": 5806,
+  "ending": "graduate"
+ },
+ "1:STUDIO-11": {
+  "hash": "88931b1ac31c4cd035b6037fb0308d09e57250b2e4b10fef470748cc034546f2",
+  "q": 40,
+  "fans": 92021,
+  "cash": 2217.5,
+  "ending": "graduate"
+ },
+ "1:STUDIO-12": {
+  "hash": "3782862de923f421366e4846a52f56cdb7acf15135277fa41dd3eb313f09e082",
+  "q": 40,
+  "fans": 101730,
+  "cash": 3022,
+  "ending": "graduate"
+ },
+ "2:STUDIO-1": {
+  "hash": "ccf3add1a5f827a1f505b1bfe6e3268cc1a000b7e8df7842d0901204770cdb94",
+  "q": 40,
+  "fans": 62514,
+  "cash": 1707.7,
+  "ending": "t2-together"
+ },
+ "2:STUDIO-2": {
+  "hash": "96a749177b698f771f5baf57fdc0f910568da524401474c7d50b30daa70bef7c",
+  "q": 40,
+  "fans": 95730,
+  "cash": 3030.7,
+  "ending": "t2-together"
+ },
+ "2:STUDIO-3": {
+  "hash": "6f429544a3956553a540b0442e1ad072ae4ef126a45e3b785f5f6aadcd5c30cf",
+  "q": 40,
+  "fans": 79546,
+  "cash": 3382,
+  "ending": "t2-together"
+ },
+ "2:STUDIO-4": {
+  "hash": "24a895ae4107208aff8ccb84a8a74b5f03c649d57418ac62be2448fff3974dd8",
+  "q": 40,
+  "fans": 94712,
+  "cash": 4462,
+  "ending": "t2-together"
+ },
+ "2:STUDIO-5": {
+  "hash": "339d729a61399490645e7bc4c6a40db2685a31dc4733f2ded0080085d56ecb3f",
+  "q": 40,
+  "fans": 97971,
+  "cash": 2642.5,
+  "ending": "t2-together"
+ },
+ "2:STUDIO-6": {
+  "hash": "0b989cc68e469f2046c456b251cd608b9395de0e245fdf8d430827d09c1f561d",
+  "q": 40,
+  "fans": 80160,
+  "cash": 2602.9,
+  "ending": "t2-together"
+ },
+ "2:STUDIO-7": {
+  "hash": "7f8091da0ba04d38298d02ee52b85a7b2bc2cdeac3ca43b51785719b92e0f620",
+  "q": 40,
+  "fans": 69907,
+  "cash": 2073,
+  "ending": "t2-together"
+ },
+ "2:STUDIO-8": {
+  "hash": "c975d53bd8cea2f5d4686b02dde3edc4b7f486f10e84317e524acc5cc2a9db36",
+  "q": 40,
+  "fans": 76967,
+  "cash": 2398.2,
+  "ending": "t2-together"
+ },
+ "2:STUDIO-9": {
+  "hash": "ee4458da60990de9a1fad3c1819c39c8f08838367941fd6cd5e9be200d8b9402",
+  "q": 40,
+  "fans": 95558,
+  "cash": 3602.6,
+  "ending": "mask"
+ },
+ "2:STUDIO-10": {
+  "hash": "13cc1390f94f4426bef3084504df82ecf2918a162f2e56805e08bfb15f486243",
+  "q": 40,
+  "fans": 94060,
+  "cash": 6111.8,
+  "ending": "t2-together"
+ },
+ "2:STUDIO-11": {
+  "hash": "fd7debbebcbea785aedc9cfb2cc03473388c31586b0cb90ed389d2d6a0470315",
+  "q": 40,
+  "fans": 88176,
+  "cash": 2503.5,
+  "ending": "t2-together"
+ },
+ "2:STUDIO-12": {
+  "hash": "d4cf5591f6b9175201c88bf602fb7d8a9365f9c47f18cac554e9781979fbad62",
+  "q": 40,
+  "fans": 66462,
+  "cash": 1716.5,
+  "ending": "t2-together"
+ }
+}

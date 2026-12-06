@@ -8,7 +8,9 @@
   },
   "scripts": {
     "start": "node tools/serve.mjs",
-    "test": "node prototype/tests/verify-core.cjs && node prototype/tests/verify-career.cjs && node prototype/tests/verify-production.cjs && node prototype/tests/verify-workshop.cjs",
+    "test": "node prototype/tests/verify-core.cjs && node prototype/tests/verify-career.cjs && node prototype/tests/verify-production.cjs && node prototype/tests/verify-workshop.cjs && node prototype/tests/verify-params.cjs && node --test prototype/tests/seedplay-adapter.test.cjs",
+    "test:params": "node prototype/tests/verify-params.cjs",
+    "test:adapter": "node --test prototype/tests/seedplay-adapter.test.cjs",
     "test:browser": "node prototype/tests/verify-workshop-browser.cjs"
   },
   "devDependencies": {

@@ -77,6 +77,22 @@ npm run test:browser
 - `prototype/assets/art/`: 실행용 임시 이미지와 manifest
 - `prototype/tests/`: 규칙·브라우저 검사
 - `docs/`: 기획 판단, AI 활용 방식, 검증 범위, 화면 자료
+- `tools/seedplay-adapter.cjs`, `seedplay.config.json`: SeedPlay(헤드리스 밸런스 하네스) 어댑터. 경제 상수는 `VT.withParams({...})`로 주입하며 기본값은 기존 상수와 같습니다.
+
+## SeedPlay 반복 플레이 (선택)
+
+```sh
+npm run test:params    # 기본 params = 주입 전 상수·동일 시드 동일 결과(golden), 인스턴스 격리
+npm run test:adapter   # 상점 분기당 3회 제한·고용/해고 루프 없음·초안 불변·후일담/도약/애드리브 매핑·패리티
+node <seedplay>/bin/seedplay.js doctor --project . --seeds 1000 --decisions 10000
+node <seedplay>/bin/seedplay.js run --project . --policies careful,trend,random --seeds 1000 --param tierCeilingScale=1.5
+```
+
+결과는 git에서 제외된 `.seedplay/`에만 쓰입니다. `adapterOptions.flow: "resolve"`는 규칙 검사 봇과 같은 흐름(미니게임·제작 생략)을 재현하는 패리티 모드입니다.
+
+## 라이선스
+
+코드는 [MIT](LICENSE)입니다. 그림 등 에셋은 MIT 대상이 아니며 라이선스가 아직 정해지지 않았습니다. 자세한 내용은 [CREDITS.md](CREDITS.md)를 보세요.
 
 모든 과거 실험과 개인 작업 폴더를 올린 저장소가 아니라 현재 실행판과 설명에 필요한 근거를 모은 공개 사본입니다. 게임 플레이 코드의 독자적인 수동 구현 사례는 별도 프로젝트인 마녀의 시간·약초나라와 구분합니다.
 

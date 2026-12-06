@@ -3,8 +3,26 @@
   const api = factory(node ? require('./career.js') : root.VTCareer, node ? require('./workshop.js') : root.VTWorkshop);
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.VT = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (Career, Workshop) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function build(Career, Workshop, overrides) {
   'use strict';
+  // Tunable economy constants. The browser uses the defaults; tools (SeedPlay) build isolated
+  // instances with VT.withParams(overrides). Each instance owns its own constant objects, so two
+  // instances never affect each other and the default instance is never mutated.
+  const PARAM_DEFAULTS = Object.freeze({
+    tierCeilingScale: 1, tierNeedScale: 1, leapCostScale: 1, tierRentScale: 1,
+    liveFans: .05, liveChance: .04, autoScore: .5, autoVeteran: .65,
+    staffSalaryScale: 1, projectPriceScale: 1, upkeepBase: 14, upkeepPerGear: 3, trainGain: 8
+  });
+  function mergeParams(o) {
+    const out = { ...PARAM_DEFAULTS };
+    for (const [k, v] of Object.entries(o || {})) {
+      if (!(k in PARAM_DEFAULTS)) throw new Error(`unknown param: ${k}`);
+      if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) throw new Error(`param ${k} must be a finite number >= 0`);
+      out[k] = v;
+    }
+    return Object.freeze(out);
+  }
+  const P = mergeParams(overrides);
   const VERSION = 4;
   // Full career: 40 quarters (10 years), four career stages.
   const MAX_Q = 40;
@@ -39,37 +57,39 @@
   const clone = v => JSON.parse(JSON.stringify(v));
   const MAX_GEAR = 5;
   // Career stages rise on a leap stage, not with time. need = fans required to enter the next leap stage.
+  // Scaled fields are rounded to whole numbers; with the default scale of 1 every value is unchanged.
+  const scaled = (v, k) => Math.round(v * k);
   const TIERS = [
     { name: '개인 방송', ceiling: 5000, rent: 0, gearMax: 2, slots: 1, leapCost: 80, pay: 1, need: 3000 },
     { name: '기획사 확장', ceiling: 25000, rent: 30, gearMax: 4, slots: 2, leapCost: 300, pay: 1.6, need: 15000 },
     { name: '전성기', ceiling: 100000, rent: 90, gearMax: 5, slots: 3, leapCost: 1500, pay: 2.5, need: 95000 },
     { name: '레전드', ceiling: 400000, rent: 180, gearMax: 5, slots: 4, leapCost: 0, pay: 3.5, need: 0 }
-  ];
-  const STAFF = {
+  ].map(t => ({ ...t, ceiling: scaled(t.ceiling, P.tierCeilingScale), rent: scaled(t.rent, P.tierRentScale), leapCost: scaled(t.leapCost, P.leapCostScale), need: scaled(t.need, P.tierNeedScale) }));
+  const STAFF = Object.fromEntries(Object.entries({
     chat: { name: '채팅 매니저', salary: 10, auto: 'chat', desc: '채팅 관리를 대신 맡는다' },
     gamecoach: { name: '게임 코치', salary: 16, auto: 'assist', desc: '게임 도와주기를 대신 맡는다' },
     vocal: { name: '보컬 트레이너', salary: 16, auto: 'sing', desc: '노래 박자를 대신 맡는다' },
     trainer: { name: '트레이너', salary: 24, desc: '훈련 효율 +25%, 실력 한계 75 → 100' },
     editor: { name: '편집자', salary: 20, desc: '클립 흥행 +6%p, 팬 +8% · 지난 방송 반응·제안 발견 지원' },
     sales: { name: '영업 담당', salary: 26, desc: '방송 수입 +20%' }
-  };
-  const PROJECTS = {
+  }).map(([id, x]) => [id, { ...x, salary: scaled(x.salary, P.staffSalaryScale) }]));
+  const PROJECTS = Object.fromEntries(Object.entries({
     model3d: { name: '3D 모델', tier: 1, price: 300, desc: '방송 품질 +8' },
     song: { name: '오리지널 곡', tier: 1, price: 220, desc: '팬 +12% · 노래 +6' },
     goods: { name: '굿즈', tier: 2, price: 700, desc: '방송 수입 +15%' },
     concert: { name: '단독 콘서트', tier: 2, price: 1500, desc: '팬 +25%' },
     studio: { name: '개인 스튜디오', tier: 3, price: 3000, desc: '방송 품질 +10 · 수입 +10%' },
     worldtour: { name: '월드 투어', tier: 3, price: 4000, desc: '팬 +20% · 노래 +5' }
-  };
+  }).map(([id, x]) => [id, { ...x, price: scaled(x.price, P.projectPriceScale) }]));
   // Staff can run a minigame, always a little worse than doing it well yourself.
-  const AUTO = { score: .5, veteran: .65, veteranAfter: 8 };
+  const AUTO = { score: P.autoScore, veteran: P.autoVeteran, veteranAfter: 8 };
   const staffCount = s => Object.keys(s.staff || {}).length;
   const salaries = s => Object.keys(s.staff).reduce((a, k) => a + STAFF[k].salary, 0) * TIERS[s.tier].pay;
-  const upkeep = s => 14 + s.gear * 3 + TIERS[s.tier].rent + salaries(s);
+  const upkeep = s => P.upkeepBase + s.gear * P.upkeepPerGear + TIERS[s.tier].rent + salaries(s);
   // Self-training stalls near 75; a trainer lifts the ceiling to 100.
   function trainGain(s, skill) {
     const coach = !!s.staff.trainer, cap = coach ? 105 : 78;
-    return 8 * (coach ? 1.25 : 1) * clamp((cap - skill) / (cap - 45), 0, 1);
+    return P.trainGain * (coach ? 1.25 : 1) * clamp((cap - skill) / (cap - 45), 0, 1);
   }
   function trainedSkill(s, skill, slots) { let v = skill; for (let i = 0; i < Math.floor(slots); i++) v += trainGain(s, v); return clamp(v); }
   const incomeBoost = s => (s.staff.sales ? .2 : 0) + (s.projects.goods ? .15 : 0) + (s.projects.studio ? .1 : 0);
@@ -87,7 +107,7 @@
   const critics = ['채팅창', '클립 채널', '커뮤니티', '업계 관계자'];
   // Live chat minigame. Its effect stays small so preparation keeps deciding the broadcast.
   // Over 20 quarters these compound, so the per-broadcast fan bonus stays small.
-  const LIVE = { chance: .04, fans: .05, review: 1.2 };
+  const LIVE = { chance: P.liveChance, fans: P.liveFans, review: 1.2 };
   const chatNicks = ['감자튀김장인', '새벽세시', '루미네고양이', '출근하기싫다', '모니터뒤먼지', '편의점요정', '무한리필', '방구석평론가', '한입만', '퇴근요정', '치즈볼', '택배기다림', '알람다섯개', '수면부족', '물만먹음', '고인물', '뉴비1호', '월요병'];
   // Mild trolling only: spam, backseating, leak threats. Satire, no slurs.
   const chatLines = {
@@ -1162,7 +1182,9 @@
       (s.phase !== 'live' || (s.pending && s.pending.event && Array.isArray(s.pending.event.options) && validLive(s.pending.live) && s.pending.event.options.some(o => o.id === s.pending.choiceId))) &&
       (s.phase !== 'result' || (s.last && Array.isArray(s.last.reviews) && s.last.plan)));
   }
-  return { beginProduction, productionTick, chooseProduction, launchProduction, delegateProduction, usePreparedCue, workChoices: Workshop.choices, workNames: Workshop.names, archiveTarget: Workshop.archiveTarget, careerView, followup, respondFollowup, production, programInfo: Career.program, programs: Career.programs, opportunityNames: Career.grades, axisNames: Career.axisNames, concepts: CONCEPTS, fitOf, deck: { good: GOOD.map(c => c.id), bad: BAD.map(c => c.id), spine: [...SPINE] }, goals: GOALS, yearGoals, goalOpen, setGoal, VERSION, MAX_Q, modes, actions, topics, policies, critics, live: LIVE, auto: AUTO, tiers: TIERS, staff: STAFF, projects: PROJECTS, story: STORY, endings: ENDINGS, maxGear: MAX_GEAR, create, planFrom, preview, start, goLive, finishLive, resolve, liveKind, liveFamily, liveNames, liveScript, liveScore, advance, upgrade, gearPrice, gearCap, hire, fire, setAuto, buyProject, staffFor, leapInfo, upkeep, market, roll, normalize, chartRank, validSave };
+  // withParams(overrides) builds a fresh, isolated rule set; overrides are applied on top of the defaults.
+  const withParams = o => build(Career, Workshop, o);
+  return { withParams, params: P, paramDefaults: PARAM_DEFAULTS, mergeParams, beginProduction, productionTick, chooseProduction, launchProduction, delegateProduction, usePreparedCue, workChoices: Workshop.choices, workNames: Workshop.names, archiveTarget: Workshop.archiveTarget, careerView, followup, respondFollowup, production, programInfo: Career.program, programs: Career.programs, opportunityNames: Career.grades, axisNames: Career.axisNames, concepts: CONCEPTS, fitOf, deck: { good: GOOD.map(c => c.id), bad: BAD.map(c => c.id), spine: [...SPINE] }, goals: GOALS, yearGoals, goalOpen, setGoal, VERSION, MAX_Q, modes, actions, topics, policies, critics, live: LIVE, auto: AUTO, tiers: TIERS, staff: STAFF, projects: PROJECTS, story: STORY, endings: ENDINGS, maxGear: MAX_GEAR, create, planFrom, preview, start, goLive, finishLive, resolve, liveKind, liveFamily, liveNames, liveScript, liveScore, advance, upgrade, gearPrice, gearCap, hire, fire, setAuto, buyProject, staffFor, leapInfo, upkeep, market, roll, normalize, chartRank, validSave };
 });
 
 
