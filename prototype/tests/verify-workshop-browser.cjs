@@ -133,6 +133,73 @@ async function layout(page) {
       }
     }
     pass('적자 상태의 중간 저장을 복구해 무료 방침·맡기기로 결산과 다음 분기까지 진행하고 유료 선택은 잔액 4만원부터 허용함');
+    // A quarter without a broadcast is not a low-scoring clip.
+    await load(page, initial, { slots: ['train', 'rest', 'rest', 'rest'], topic: 'game', concept: 'cozy', ambitious: false });
+    const checkRestArt = async () => {
+      const art = page.locator('.production-photo[data-scene="off_day"] img');
+      await art.evaluate(img => img.decode());
+      assert.match(await art.getAttribute('src'), /off_day\.webp$/);
+      assert.match(await art.getAttribute('alt'), /고양이/);
+    };
+    await checkRestArt();
+    await page.locator('#commit').click(); await page.locator('[data-choice]').first().click();
+    await page.locator('#advance').waitFor();
+    await checkRestArt();
+    assert.match(await page.locator('.result-poster h2').innerText(), /재충전/);
+    assert.equal((await read(page)).career.broadcasts.length, 0);
+    pass('휴방 계획·결산은 방송 클립을 남기지 않고 전용 그림과 설명을 표시함');
+    // Exercise the first screen with touch, then reopen a real final-quarter result.
+    const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    phone.on('pageerror', e => errors.push(e.message));
+    await phone.goto(pathToFileURL(path.join(root, 'index.html')).href + '?test=1');
+    assert.equal(await phone.locator('.first-guide li').count(), 4);
+    assert.ok(await phone.evaluate(() => document.querySelector('.game-shell').scrollWidth <= innerWidth &&
+      document.querySelector('.first-guide').getBoundingClientRect().bottom <= document.querySelector('.vn-box').getBoundingClientRect().top));
+    await phone.locator('#story-next').tap();
+    await phone.locator('#story-skip').tap();
+    await phone.locator('[data-goal]').first().tap();
+    await phone.locator('#commit').tap();
+    await phone.locator('[data-choice]').first().tap();
+    await step(phone, 3);
+    await phone.locator('[data-work-choice="protect"]').tap();
+    await phone.locator('#work-delegate').tap();
+    await phone.locator('#live-skip').tap();
+    await phone.locator('#advance').tap();
+    assert.equal((await read(phone)).q, 2);
+    pass('390×844 터치 화면에서 안내 4단계와 시작·준비·생방송·결산·다음 분기를 진행함');
+
+    let final = G.create();
+    while (!final.ending && final.q <= G.MAX_Q) {
+      if (G.goalOpen(final)) final = G.setGoal(final, G.yearGoals(final)[0]);
+      const event = G.start(final, { stream: 2, train: 0, charm: 0, rest: 2 }, 'game', false);
+      final = G.resolve(event, event.pending.event.options[0].id);
+      if (!final.ending) final = G.advance(final);
+    }
+    assert.equal(final.history.length, G.MAX_Q);
+    await load(phone, final);
+    for (const [width, height] of [[1366, 768], [320, 568], [844, 390], [390, 844]]) {
+      await phone.setViewportSize({ width, height });
+      // A click alone would auto-scroll and mask the original regression.
+      assert.ok(await phone.locator('#new-run').evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth &&
+          document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === el;
+      }), '새 회차 버튼이 가려짐: ' + width + '×' + height);
+    }
+    await shot(phone, 'ending-mobile');
+    await phone.locator('#feedback-note').fill('다음에는 노래 방송');
+    await phone.locator('#new-run').tap();
+    await phone.reload();
+    const saved = await phone.evaluate(key => JSON.parse(localStorage.getItem(key)), KEY);
+    assert.equal(saved.run.q, 1);
+    assert.equal(saved.run.history.length, 0);
+    assert.equal(saved.archive.length, 1);
+    assert.equal(saved.archive[0].run.history.length, G.MAX_Q);
+    assert.equal(saved.archive[0].feedback.note, '다음에는 노래 방송');
+    assert.ok(saved.endingsSeen.includes(final.ending.id));
+    await phone.close();
+    pass('40분기 결산의 새 회차 버튼이 PC와 모바일에 바로 보이고 재시작 후 기록·소감·도감이 남음');
+
     // Real clock path, including pause at the decision, outside the test hook.
     await load(page, initial);
     await page.goto(pathToFileURL(path.join(root, 'index.html')).href + '?build=v8');
