@@ -641,7 +641,7 @@
     const projected = { ...s, pending: { concept }, health: pre.health, charm: clamp(s.charm + plan.charm * 9),
       trust: clamp(s.trust + plan.rest), skills: { ...s.skills, [topic]: pre.skill } };
     return { title: plan.stream ? (pre.program.id === 'regular' ? `${CONCEPTS[concept]} ${topics[topic]} #${s.q}` : `${pre.program.name} #${s.q}`) : '다음 방송을 위한 재충전',
-      art: plan.stream ? `prep_${topic}` : 'clip_quiet', axes: Career.axes(projected, pre, topic, false, ambitious && plan.stream > 0, 0),
+      art: plan.stream ? `prep_${topic}` : 'off_day', axes: Career.axes(projected, pre, topic, false, ambitious && plan.stream > 0, 0),
       pre, plan: clone(plan) };
   }
   const followup = s => Career.followup(s);

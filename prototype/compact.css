@@ -1,0 +1,148 @@
+/* Keep the report action outside the scroll pane, including the final quarter. */
+.win.result .ending { margin-top: 0; }
+.win.result .ending .scene { margin: -18px -18px 16px; }
+.win.result .win-body > .scene { max-height: 25vh; }
+.win.result #new-run { background: #ac4e32; }
+
+/* The guide and dialogue must not cover each other, even in landscape. */
+.vn { display: flex; flex-direction: column; gap: 12px; padding: 12px 16px 3%; }
+.vn .first-guide, .vn .vn-box { position: relative; inset: auto; flex: none; }
+.vn .vn-box { margin: auto 5% 0; }
+.win.story { overflow-y: auto; }
+.first-guide li { display: flex; align-items: baseline; }
+.first-guide li::before { flex: none; }
+
+@media (max-width: 960px) {
+  .first-guide ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .win.result, .win.menu, .win.plan, .win.event, .win.plan:has(.choices) {
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+  .win.plan .slot, .plan-grid > div { min-width: 0; }
+  .plan-grid .topic-row { flex-wrap: wrap; }
+}
+
+@media (max-width: 760px) {
+  /* Constrain the grid track: the original HUD pushes all controls off a phone. */
+  .game-shell { grid-template-columns: minmax(0, 1fr); bottom: 40px; }
+  .hud { gap: 6px; padding: 5px 8px; }
+  .hud-who { min-width: 0; }
+  .hud-money { min-width: 0; }
+  .ticker { overflow-x: auto; padding-inline: 8px; }
+  .dock { gap: 4px; padding: 5px; }
+  .dock-btn { flex-direction: column; justify-content: center; padding: 4px; gap: 2px; font-size: 10px; flex: 1; }
+  .sysbar { justify-content: space-evenly; gap: 0; height: 40px; padding: 0; }
+  .sysbar span { display: none; }
+  .sysbar button { padding: 0 8px; height: 100%; font-size: 12px; }
+  .game-body #notice:not(:empty) { width: 94%; pointer-events: none; }
+  .win .win-head { padding: 8px 12px; }
+  .win.menu .win-head { padding-right: 44px; }
+  .win-body { padding-inline: 10px; }
+  .win.plan .plan-grid { grid-template-columns: minmax(0, 1fr); }
+  .win.plan .policy { min-height: 40px; }
+  .win.plan .slot select { min-height: 36px; }
+  .stage:not(.is-live) > .quote { display: none; }
+  .win.menu, .win.plan, .win.event, .win.result { background: #fffaf1; }
+  .event-wrap { display: block; height: auto; }
+  .event-wrap > .scene { height: min(20vh, 165px); border-radius: 0; }
+  .event-wrap > .win-body { padding-inline: 10px; }
+  .win.result .review-board { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .win.result .review.total { grid-column: 1 / -1; }
+  .review { padding: 6px 2px; }
+  .review small { white-space: normal; }
+  .review strong { font-size: 20px; }
+  .result-grid { gap: 6px; margin: 10px 0; }
+  .result-grid div { padding: 9px; }
+  .result-grid strong { font-size: 18px; }
+  .quality-axes { gap: 4px; }
+  .quality-axes > div { flex-wrap: wrap; }
+  .win.result .ending { padding: 10px; }
+  .win.result .ending .scene { margin: -10px -10px 10px; width: calc(100% + 20px); }
+  .feedback select, .feedback textarea { font-size: 16px; }
+  dialog { padding: 16px; }
+  .combo-table { margin-inline: 6px; }
+  .combo-table th, .combo-table td { padding-inline: 2px; }
+
+  .vn { padding: 8px; }
+  .vn .vn-box { padding: 12px; margin: auto 0 0; }
+  .vn-line { min-height: 0; font-size: 14px; }
+  .vn-foot { gap: 4px; }
+  .vn-foot .primary { padding: 11px; }
+  .first-guide { padding: 10px; }
+  .first-guide li { font-size: 11px; }
+  .first-guide li::before { margin-right: 4px; }
+
+  /* The dock has no active actions while preparing or broadcasting. */
+  .stage:is(.is-live, .is-producing) + .dock { display: none; }
+  .work-desk .win-head { position: static; padding: 0; }
+  .work-desk, .work-meter meter, .work-progress progress { min-width: 0; }
+  .work-foot .quiet { font-size: 12px; min-height: 40px; }
+}
+
+@media (max-width: 580px) {
+  .hud { display: grid; grid-template-columns: 1fr repeat(3, auto); gap: 4px 8px; }
+  .hud-who { gap: 4px; }
+  .hud-who .face-icon { width: 30px; height: 30px; }
+  .hud-who strong { font-size: 13px; }
+  .hud-money b, .hud-time b { font-size: 13px; }
+  .hud-money { display: grid; justify-self: end; min-width: 44px; padding: 2px 5px; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 2px; }
+  .hud-money span { grid-column: 1 / -1; }
+  .hud-money small { font-size: 8px; }
+  .hud-bars { grid-column: 1 / 4; display: flex; width: auto; gap: 8px; }
+  .hud-bar { flex: 1; }
+  .hud-time { display: flex; gap: 4px; align-items: center; white-space: nowrap; }
+  .hud-time small, .hud-time b small { font-size: 9px; }
+  .win.production { grid-template-columns: minmax(0, 1fr); grid-template-rows: 20% minmax(0, 1fr); }
+  .work-paper { display: none; }
+  .work-scene blockquote { bottom: 6px; }
+  .work-desk .work-log { flex: 1 0 58px; }
+  .work-desk .work-choices .choice small { font-size: 11px; }
+}
+
+.stage:has(.result-poster) > .gain { display: none; }
+.work-meter.skill b { margin: 0; font: inherit; font-weight: bold; }
+
+/* Keep the interactive part of each mini-game above its controls.
+   The side chat only accepts input in chat mode (when .mini is absent). */
+@media (max-width: 580px), (max-height: 650px) {
+  .game-shell:has(.is-live) { grid-template-rows: minmax(0, 1fr); }
+  .game-shell:has(.is-live) > :not(.stage),
+  .stage.is-live:has(.mini) .chat-box,
+  .stage.is-live .room-tag, .stage.is-live .say, .prepared-cue small { display: none; }
+  .stage.is-live .on-air { left: 8px; top: 10px; font-size: 10px; }
+  .stage.is-live .viewers { left: 88px; top: 10px; font-size: 10px; }
+  .stage .prepared-cue { inset: 5px 8px auto auto; max-width: 46%; font-size: 10px; padding: 8px 5px; }
+  .stage.is-live .chat-box, .stage.is-live .round-mini { inset: 48px 8px 96px; width: auto; }
+  .stage.is-live .chat .acts { flex-direction: row; }
+  .stage.is-live .chat .act { min-height: 36px; padding-inline: 10px; }
+  .stage.is-live .mini.assist { inset: 55px 8px auto; width: auto; }
+  .stage.is-live .mini.sing { inset: 55px 8px auto; padding: 16px 10px; }
+  .stage.is-live .sing-row { grid-template-columns: 1fr 1fr; }
+  .stage.is-live .round-mini { gap: 6px; padding: 8px; overflow-y: auto; }
+  .stage.is-live .round-cue { font-size: 14px; padding: 8px; line-height: 1.45; }
+  .stage.is-live .round-answer { font-size: 12px; min-height: 56px; }
+  .stage.is-live .win.live { inset: auto 8px 8px; }
+  .win.live .live-hud { padding: 6px 10px; grid-template-columns: 1fr auto; gap: 4px; }
+  .live-hud .live-actions { flex-direction: column; }
+  .live-hud .live-actions button { min-height: 32px; }
+}
+
+@media (max-height: 650px) and (min-width: 581px) {
+  .stage.is-live .win.live { left: 69%; }
+  .stage.is-live .live-hud { grid-template-columns: 1fr; }
+  .stage.is-live .mini:is(.assist, .sing, .round-mini), .stage.is-live .chat-box { inset: 8px 32% 8px 8px; }
+  .stage.is-live .chat-box { width: auto; }
+  .stage.is-live .mini.assist { display: grid; grid-template-rows: minmax(0, 1fr) auto; max-width: none; }
+  .mini.assist .game-screen { aspect-ratio: auto; }
+  .stage.is-live .mini.sing { min-height: 0; }
+  .stage.is-live .on-air { left: 69%; }
+  .stage.is-live .viewers { left: auto; right: 8px; }
+  .stage .prepared-cue { top: 44px; left: 69%; max-width: none; }
+  .stage.is-live .round-cue { margin: 0; font-size: 12px; padding: 5px; }
+  .stage.is-live .raid-boss, .stage.is-live .reaction-face, .prompt .round-cue::after { display: none; }
+  .stage.is-live .prompt .round-cue::before { margin-bottom: 2px; }
+  .stage.is-live .round-answer { padding: 4px 3px 15px; min-height: 44px; }
+  .stage.is-live .round-footer { padding: 4px; }
+  .stage.is-live .faces img { width: 30px; height: 30px; }
+}

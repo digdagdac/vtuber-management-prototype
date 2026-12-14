@@ -141,10 +141,10 @@
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && run.phase === 'production') { clearTimeout(productionTimer); scheduleProduction(); } });
   function resultPoster(s) {
-    const r = s.last, art = r.plan.stream ? clipArt(r) : 'clip_quiet';
-    const lines = r.plan.stream ? (r.reaction ? ['“못 깼는데… 왜 다들 좋아해요?”', '“이 장면, 다음에는 같이 봐요.”'] : r.score >= 30 || r.viral ? ['“이 방송은 오래 기억할 것 같아요.”', '“우리 준비가 전해졌나 봐요.”'] : ['“오늘 남은 한 사람의 인사도 기억할래요.”', '“다음에는 어떤 방송을 해 볼까요?”']) : ['“쉬는 동안에도 지난 방송을 찾아주는군요.”'];
+    const r = s.last, art = r.plan.stream ? clipArt(r) : 'off_day';
+    const lines = r.plan.stream ? (r.reaction ? ['“못 깼는데… 왜 다들 좋아해요?”', '“이 장면, 다음에는 같이 봐요.”'] : r.score >= 30 || r.viral ? ['“이 방송은 오래 기억할 것 같아요.”', '“우리 준비가 전해졌나 봐요.”'] : ['“오늘 남은 한 사람의 인사도 기억할래요.”', '“다음에는 어떤 방송을 해 볼까요?”']) : ['“오늘은 고양이한테 제 자리를 빌려줬어요.”'];
     const line = lines[Math.floor(G.roll(s.seed, s.q, 'presentation-line') * lines.length)];
-    return `<aside class="production-board result-poster" aria-label="완성된 방송 클립"><div class="production-photo" data-scene="${art}">${picture(art, 'production-art')}<span class="production-status">${r.plan.stream ? 'BROADCAST COMPLETE' : 'RECHARGING'}</span></div><div class="production-copy"><small class="label">${r.plan.stream ? 'OUR ARCHIVE · 오늘 남긴 한 장면' : 'NEXT ON AIR'}</small><h2>${esc(r.productionTitle || r.broadcastTitle || '다음 방송을 준비하며')}</h2><p class="production-quote">${esc(line)}</p>${r.workshop ? `<div class="work-receipt"><b>이 장면을 만든 준비</b><span>${esc(G.workChoices[r.workshop.choice].name)}</span><small>${r.workshop.log.filter(e => ['idea', 'choice', 'repair'].includes(e.kind)).slice(-2).map(e => esc(e.source + ' · ' + workDelta(e.delta))).join('<br>')}${r.workshop.cueUsed ? '<br>준비한 애드리브 사용 · 볼거리 +4' : ''}</small></div>` : ''}${r.opportunityGrade ? `<span class="opportunity-badge">${G.opportunityNames[r.opportunityGrade]} 후보</span><p class="production-note">이번 평가는 이런 규모의 연락으로 이어질 수 있어요. 제안 발생은 별도입니다.</p>` : ''}${r.echoes && r.echoes.length ? `<p class="production-echo">지난 ${r.echoes.map(e => e.sourceQ).join('·')}분기 방송도 반응이 이어지고 있어요.</p>` : ''}<button class="mini-btn" data-panel="career">방송 실적과 후일담 보기 →</button></div></aside>`;
+    return `<aside class="production-board result-poster" aria-label="${r.plan.stream ? '완성된 방송 클립' : '휴방 결산'}"><div class="production-photo" data-scene="${art}">${picture(art, 'production-art')}<span class="production-status">${r.plan.stream ? 'BROADCAST COMPLETE' : 'RECHARGING'}</span></div><div class="production-copy"><small class="label">${r.plan.stream ? 'OUR ARCHIVE · 오늘 남긴 한 장면' : 'OFF DAY · 쉬어 가는 분기'}</small><h2>${esc(r.plan.stream ? r.productionTitle || r.broadcastTitle || '오늘의 방송' : '다음 방송을 위한 재충전')}</h2><p class="production-quote">${esc(line)}</p>${r.workshop ? `<div class="work-receipt"><b>이 장면을 만든 준비</b><span>${esc(G.workChoices[r.workshop.choice].name)}</span><small>${r.workshop.log.filter(e => ['idea', 'choice', 'repair'].includes(e.kind)).slice(-2).map(e => esc(e.source + ' · ' + workDelta(e.delta))).join('<br>')}${r.workshop.cueUsed ? '<br>준비한 애드리브 사용 · 볼거리 +4' : ''}</small></div>` : ''}${r.opportunityGrade ? `<span class="opportunity-badge">${G.opportunityNames[r.opportunityGrade]} 후보</span><p class="production-note">이번 평가는 이런 규모의 연락으로 이어질 수 있어요. 제안 발생은 별도입니다.</p>` : ''}${r.echoes && r.echoes.length ? `<p class="production-echo">지난 ${r.echoes.map(e => e.sourceQ).join('·')}분기 방송도 반응이 이어지고 있어요.</p>` : ''}<button class="mini-btn" data-panel="career">방송 실적과 후일담 보기 →</button></div></aside>`;
   }
   const head = (tag, title) => `<div class="win-head"><span class="label">${tag}</span><h2 id="phase-title" tabindex="-1">${esc(title)}</h2></div>`;
   function allocationBar(p) { return `<div class="allocation" aria-hidden="true">${Object.keys(G.actions).map(k => `<span style="width:${p[k] * 25}%;background:${G.actions[k].color}"></span>`).join('')}</div>`; }
@@ -229,7 +229,7 @@
   function storyView(key) {
     const c = G.story[key], line = c.scenes[Math.min(storyStep, c.scenes.length - 1)], last = storyStep >= c.scenes.length - 1;
     const art = key === 'ch1' && storyStep >= 3 && storyStep <= 4 ? 'story_notebook' : key === 'ch2' && storyStep <= 1 ? 'story_waitroom' : key === 'ch4' && storyStep >= 2 && storyStep <= 3 ? 'story_backstage' : key === 'ch5' ? 'story_ten' : c.art;
-    const guide = key === 'ch1' && storyStep === 0 ? `<aside class="first-guide" aria-label="플레이 방법"><b>세 편만 해 보면 됩니다</b><ol><li>올해 목표를 고릅니다.</li><li>주제와 일정을 정하고 계획을 확정합니다.</li><li>제작 중 방향을 고르거나 맡기고, 생방송은 직접 하거나 건너뜁니다.</li><li>결과에서 다음 분기로 갑니다.</li></ol></aside>` : '';
+    const guide = key === 'ch1' && storyStep === 0 ? `<aside class="first-guide" aria-label="플레이 방법"><b>세 편만 해 보면 됩니다</b><ol><li>올해 목표를 골라요.</li><li>주제와 일정을 정해요.</li><li>방송을 준비하고 진행해요.</li><li>결과를 보고 다음 분기로 가요.</li></ol></aside>` : '';
     return `<div class="vn" data-story="${key}" data-story-line="${storyStep}">${guide}${picture(A.events[art] ? art : c.art, 'vn-art')}<div class="vn-box"><span class="label">STORY · ${esc(c.title)}</span><h2 id="phase-title" tabindex="-1" class="sr-only">${esc(c.title)}</h2>${line[0] ? `<b class="vn-name">${esc(line[0])}</b>` : ''}<p class="vn-line${line[0] ? '' : ' narration'}">${esc(line[1])}</p><div class="vn-foot"><span>${storyStep + 1}/${c.scenes.length}</span><button id="story-skip" class="quiet">건너뛰기</button><button id="story-next" class="primary">${last ? '이야기 닫기' : '다음 ▶'}</button></div></div></div>`;
   }
   function eventView(s) {
@@ -279,25 +279,31 @@
     return `<p class="rank-line">주간 버추얼 차트 <b>${r.rank}위</b> <span class="${move > 0 ? 'up' : move < 0 ? 'down' : ''}">${move > 0 ? `▲ ${move}` : move < 0 ? `▼ ${-move}` : '변동 없음'}</span></p>`;
   }
   const option = (list, v) => list.map(t => `<option ${v === t ? 'selected' : ''}>${t}</option>`).join('');
-  function endingView(s, f) {
+  function endingView(s) {
     const e = s.ending, memories = e.memories || [];
-    return `<div class="ending">${picture('end_' + e.art, 'scene')}<div class="eyebrow">${e.cause ? 'EARLY ENDING' : '10 YEARS / ENDING'}</div><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p>
+    return `<div class="ending">${picture('end_' + e.art, 'scene')}<p>${esc(e.text)}</p>
       <div class="ending-stats"><div><small>최고 평가</small><b>${e.best ? `${e.best}/40` : '-'}</b></div><div><small>전설의 방송</small><b>${e.legends || 0}회</b></div><div><small>클립 흥행</small><b>${e.virals || 0}회</b></div><div><small>최고 순위</small><b>${e.bestRank || bestRank(s)}위</b></div></div>
       ${memories.length ? `<h4>루미와의 기록</h4><ul class="memories">${memories.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       ${(e.chapters || []).length ? `<h4>지나온 이야기</h4><p class="subtle">${e.chapters.map(esc).join(' → ')}</p>` : ''}<h4>엔딩 도감 ${endingsSeen.length}/${G.endings.length}</h4><ul class="collection">${G.endings.map(x => `<li class="${endingsSeen.includes(x.id) ? 'got' : ''}${x.id === e.id ? ' now' : ''}">${endingsSeen.includes(x.id) ? esc(x.title) : '???'}</li>`).join('')}</ul>
-      <span class="badge">${e.cause ? `${e.quarter}분기 조기 종료` : '10년 결산'}</span></div>
-      <div class="feedback"><label>선택할 때 고민이 되었나요?<select id="feedback-interest"><option value="">선택해 주세요</option>${option(['1 · 거의 없었음', '2 · 조금', '3 · 보통', '4 · 자주', '5 · 계속 고민됨'], f.interest)}</select></label><label>생방송 미니게임은 어땠나요?<select id="feedback-live"><option value="">선택해 주세요</option>${option(['1 · 귀찮았음', '2 · 가끔 재밌음', '3 · 보통', '4 · 방송하는 느낌이 남', '5 · 매번 기다려짐'], f.live)}</select></label><label>지루했던 구간이 있었나요?<select id="feedback-pace"><option value="">선택해 주세요</option>${option(['1~2년차', '3~4년차', '5~6년차', '7~8년차', '9~10년차', '없었음'], f.pace)}</select></label><label>다시 한다면 바꿔보고 싶은 계획<textarea id="feedback-note" placeholder="예: 노래를 먼저 훈련하고 콘서트에 투자해보고 싶다.">${esc(f.note || '')}</textarea></label><span class="saved">입력은 이 브라우저에 자동 저장됩니다.</span></div>
-      <button class="primary orange" id="new-run">기록 보관하고 새 회차 시작 →</button>`;
+      <span class="badge">${e.cause ? `${e.quarter}분기 조기 종료` : '10년 결산'}</span></div>`;
+  }
+  function feedbackView(f) {
+    return `<div class="feedback"><label>선택할 때 고민이 되었나요?<select id="feedback-interest"><option value="">선택해 주세요</option>${option(['1 · 거의 없었음', '2 · 조금', '3 · 보통', '4 · 자주', '5 · 계속 고민됨'], f.interest)}</select></label><label>생방송 미니게임은 어땠나요?<select id="feedback-live"><option value="">선택해 주세요</option>${option(['1 · 귀찮았음', '2 · 가끔 재밌음', '3 · 보통', '4 · 방송하는 느낌이 남', '5 · 매번 기다려짐'], f.live)}</select></label><label>지루했던 구간이 있었나요?<select id="feedback-pace"><option value="">선택해 주세요</option>${option(['1~2년차', '3~4년차', '5~6년차', '7~8년차', '9~10년차', '없었음'], f.pace)}</select></label><label>다시 한다면 바꿔보고 싶은 계획<textarea id="feedback-note" placeholder="예: 노래를 먼저 훈련하고 콘서트에 투자해보고 싶다.">${esc(f.note || '')}</textarea></label><span class="saved">입력은 이 브라우저에 자동 저장됩니다.</span></div>`;
   }
   function resultView(s) {
     const r = s.last, lv = r.live;
     const why = r.plan.stream ? `${r.chance}%${lv && !lv.skipped ? ` (준비 ${r.baseChance}% · ${esc(lv.name || '방송 미니게임')} ${signed(lv.chance)}%p)` : ''}` : '방송 없음';
     const cards = [['팬', r.deltaFans, '명'], ['자금', r.deltaCash, '만원'], ['건강', r.deltaHealth, ''], ['신뢰', r.deltaTrust, '']].map(([name, val, unit]) => `<div><small>${name}</small><strong class="${val < 0 ? 'negative' : ''}">${signed(val)}<span> ${unit}</span></strong></div>`).join('');
-    return `${r.leap && !r.leap.ok ? picture('leap_fail', 'scene') : ''}${head(`REPORT · ${G.topics[r.topic]} ${r.plan.stream ? '방송' : '준비'}`, r.status)}<div class="win-body">${r.leap ? `<div class="leap-result ${r.leap.ok ? 'ok' : 'fail'}"><b>${r.leap.ok ? '도약 성공' : '도약 실패'}</b> · ${esc(r.leap.from)} → ${esc(r.leap.to)} · 가능성 ${r.leap.chance}%</div>` : ''}${r.goal ? `<div class="leap-result ${r.goal.ok ? 'ok' : 'fail'}"><b>${r.goal.year}년차 목표 ${r.goal.ok ? '달성' : '실패'}</b> · ${esc(r.goal.name)}</div>` : ''}
+    const report = `${G.topics[r.topic]} ${r.plan.stream ? '방송' : '준비'}`;
+    const heading = s.ending ? head(s.ending.cause ? 'EARLY ENDING' : '10 YEARS / ENDING', s.ending.title) : head('REPORT · ' + report, r.status);
+    const action = s.ending ? '<button class="primary orange" id="new-run">기록 보관하고 새 회차 시작 →</button>' : '<button id="advance" class="primary">다음 분기로 →</button>';
+    return `${heading}<div class="win-body">
+      ${s.ending ? `${endingView(s)}<h3>마지막 분기 · ${report} · ${esc(r.status)}</h3>` : ''}
+      ${r.leap && !r.leap.ok ? picture('leap_fail', 'scene') : ''}${r.leap ? `<div class="leap-result ${r.leap.ok ? 'ok' : 'fail'}"><b>${r.leap.ok ? '도약 성공' : '도약 실패'}</b> · ${esc(r.leap.from)} → ${esc(r.leap.to)} · 가능성 ${r.leap.chance}%</div>` : ''}${r.goal ? `<div class="leap-result ${r.goal.ok ? 'ok' : 'fail'}"><b>${r.goal.year}년차 목표 ${r.goal.ok ? '달성' : '실패'}</b> · ${esc(r.goal.name)}</div>` : ''}
       ${reviewBoard(r)}${qualityAxes(r)}${rankLine(r)}<div class="result-grid">${cards}</div>
       ${r.notes.length ? `<ul class="result-notes">${r.notes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       <details><summary>자세히</summary><p class="subtle">${esc(r.event)} → ${esc(r.choice)}<br>방송 매출 ${fmt(r.income)}만원 · 운영/훈련 지출 ${fmt(r.cost)}만원 · 성공 확률 ${why} · 클립 ${r.viral ? '발생' : '없음'}</p></details>
-      ${s.ending ? endingView(s, feedback) : ''}</div>${s.ending ? '' : '<button id="advance" class="primary">다음 분기로 →</button>'}`;
+      ${s.ending ? feedbackView(feedback) : ''}</div>${action}`;
   }
   function render(focusId) {
     clearTimeout(productionTimer);
@@ -310,7 +316,7 @@
     const chapter = s.phase === 'plan' ? s.story.find(k => !storySeen.includes(k)) : '';
     if (chapter) panel = '';
     const body = chapter ? storyView(chapter) : s.phase === 'production' ? productionView(s) : s.phase === 'plan' ? editor(s) : s.phase === 'event' ? eventView(s) : s.phase === 'live' ? liveView(s) : resultView(s);
-    const cls = chapter ? 'story' : s.phase === 'live' ? 'live' : s.phase === 'result' && s.ending ? 'wide' : s.phase;
+    const cls = chapter ? 'story' : s.phase === 'live' ? 'live' : s.phase === 'result' && s.ending ? 'result wide' : s.phase;
     $('game').innerHTML = `<div class="game-shell">${hud(s)}${stage(s, body, cls)}${dock(s)}</div>`;
     reveal = upgraded = false;
     bind(); if (s.phase === 'plan' && !chapter && !G.goalOpen(s)) updatePreview(); if (s.phase === 'live') startLive(s); if (s.phase === 'production') scheduleProduction();
